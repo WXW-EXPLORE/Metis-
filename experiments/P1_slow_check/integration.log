@@ -1,0 +1,16 @@
+Loading checkpoint: /hy-tmp/metis-models/Metis-4B
+Device: cuda; dtype: torch.bfloat16
+Current Triton version 3.1.0 is below the recommended 3.2.0 version. Errors may occur and these issues will not be fixed. Please consider upgrading Triton.
+Loading weights:   0%|          | 0/507 [00:00<?, ?it/s]Loading weights:  91%|█████████▏| 463/507 [00:00<00:00, 4601.56it/s]Loading weights: 100%|██████████| 507/507 [00:00<00:00, 4693.89it/s]
+Loading tokenizer: /hy-tmp/metis-models/Metis-4B
+Parameters: total=4,967,375,888; trainable=4,967,375,888
+{
+ "loss_no_slow": 7.21875,
+ "slow_layers": 8,
+ "slow_params_total": 2097152,
+ "loss_with_slow_init": 7.21875,
+ "aux_loss_init": 48.0,
+ "loss_bitwise_equal_init": true,
+ "grad_Rv_nonzero_layers": 8,
+ "grad_finite": true
+}

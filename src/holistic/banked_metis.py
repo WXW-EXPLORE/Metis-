@@ -82,12 +82,12 @@ def read_rows(lm, rows_kv, Q, centers, kd, K, mode="orig"):
     return out
 
 
-def install_banked(model, Q=None, centers=None, lam=0.9, K=1, kd=None, _force_banked_path=False, readout_den="orig"):
+def install_banked(model, Q=None, centers=None, lam=0.9, K=1, kd=None, _force_banked_path=False, readout_den="orig", p0_scale=1.0):
     """把模型的记忆换为（分库的）RLS。K=1 且 Q=None 时默认调用 install_rls（回归路径）。
     _force_banked_path=True 时强制使用分库代码路径（用于 G2b-0 回归检验）。返回安装的层数。
     Q 与 centers 可以是按记忆层顺序排列的列表（每层各自的基与中心，E025）；单个张量时所有层共用。"""
     if K == 1 and Q is None and not _force_banked_path:
-        R.install_rls(model, lam=lam, readout_den=readout_den)
+        R.install_rls(model, lam=lam, readout_den=readout_den, p0_scale=p0_scale)
         return sum(1 for b in model.model.metis_blocks if b.local_memory is not None)
     n = 0
     for block in model.model.metis_blocks:

@@ -1,0 +1,102 @@
+Loading checkpoint: /hy-tmp/metis-models/Metis-4B
+Device: cuda; dtype: torch.bfloat16
+Current Triton version 3.1.0 is below the recommended 3.2.0 version. Errors may occur and these issues will not be fixed. Please consider upgrading Triton.
+Loading weights:   0%|          | 0/507 [00:00<?, ?it/s]Loading weights: 100%|██████████| 507/507 [00:00<00:00, 6287.40it/s]
+Loading tokenizer: /hy-tmp/metis-models/Metis-4B
+Parameters: total=4,967,375,888; trainable=4,967,375,888
+Token indices sequence length is longer than the specified maximum sequence length for this model (1222013 > 262144). Running this sequence through the model will result in indexing errors
+captured and cached stats
+layer 0: adj1 ridge=0.4219 rand=0.4312 book=-0.7841 self=0.4539 const=0.4477 | alpha*=1.00 | train constr=0.0359 free=0.4509 | saved recomputed=-0.0000
+layer 1: adj1 ridge=0.1952 rand=0.2136 book=-4.4979 self=0.3039 const=0.3006 | alpha*=1.00 | train constr=0.0300 free=0.3085 | saved recomputed=-0.0000
+layer 2: adj1 ridge=0.2455 rand=0.2802 book=-4.2174 self=0.3642 const=0.3559 | alpha*=1.00 | train constr=0.0378 free=0.3630 | saved recomputed=-0.0000
+layer 3: adj1 ridge=0.2005 rand=0.2297 book=-4.1962 self=0.3274 const=0.3171 | alpha*=1.00 | train constr=0.0339 free=0.3248 | saved recomputed=-0.0001
+layer 4: adj1 ridge=0.0632 rand=0.1158 book=-5.4417 self=0.2346 const=0.2173 | alpha*=1.00 | train constr=0.0228 free=0.2242 | saved recomputed=0.0000
+layer 5: adj1 ridge=0.1095 rand=0.1481 book=-6.3499 self=0.2724 const=0.2459 | alpha*=1.00 | train constr=0.0230 free=0.2550 | saved recomputed=0.0000
+layer 6: adj1 ridge=0.1354 rand=0.1968 book=-6.6486 self=0.3132 const=0.2906 | alpha*=1.00 | train constr=0.0258 free=0.2999 | saved recomputed=0.0001
+layer 7: adj1 ridge=0.0621 rand=0.1726 book=-11.2920 self=0.3464 const=0.3214 | alpha*=1.00 | train constr=0.0282 free=0.3329 | saved recomputed=-0.0001
+{
+ "summary_ridge": {
+  "adj_lag1": {
+   "mean": 0.1791560844875018,
+   "lo": 0.16141803841500038,
+   "hi": 0.19651969684247114
+  },
+  "adj_lag2": {
+   "mean": 0.18598638625046987,
+   "lo": 0.16861419291935786,
+   "hi": 0.20117919642417542
+  },
+  "adj_lag4": {
+   "mean": 0.1792153823861371,
+   "lo": 0.16076025059951202,
+   "hi": 0.19868887560008772
+  },
+  "adj_lag8": {
+   "mean": 0.1914522486368993,
+   "lo": 0.17687349667598024,
+   "hi": 0.20562544551995285
+  },
+  "rand_same_book": {
+   "mean": 0.22348817363976123,
+   "lo": 0.20870398302256973,
+   "hi": 0.23699053825075872
+  },
+  "book_mean": {
+   "mean": -5.42847609486913,
+   "lo": -6.350613875560199,
+   "hi": -4.465096774654317
+  },
+  "self_chunk": {
+   "mean": 0.32700070826908456,
+   "lo": 0.32135131436827985,
+   "hi": 0.33223523315514086
+  },
+  "const": {
+   "mean": 0.3120488675056191,
+   "lo": 0.3049256546241355,
+   "hi": 0.31860049566479265
+  }
+ },
+ "diffs": {
+  "adj_lag1_minus_rand_same_book": {
+   "mean": -0.04433208915225943,
+   "lo": -0.05224148826324501,
+   "hi": -0.03619812499647371
+  },
+  "adj_lag1_minus_book_mean": {
+   "mean": 5.607632179356631,
+   "lo": 4.729773644868998,
+   "hi": 6.506244378911904
+  },
+  "adj_lag1_minus_self_chunk": {
+   "mean": -0.14784462378158278,
+   "lo": -0.16289860583828097,
+   "hi": -0.13301214630352168
+  },
+  "adj_lag1_minus_const": {
+   "mean": -0.1328927830181173,
+   "lo": -0.14720827803626843,
+   "hi": -0.11935638741389915
+  },
+  "adj_lag1_minus_adj_lag2": {
+   "mean": -0.006830301762968038,
+   "lo": -0.010837458769342783,
+   "hi": -0.002544649510466966
+  },
+  "adj_lag1_minus_adj_lag4": {
+   "mean": -5.929789863531598e-05,
+   "lo": -0.0043765389801189245,
+   "hi": 0.00446756637480002
+  },
+  "adj_lag1_minus_adj_lag8": {
+   "mean": -0.0122961641493975,
+   "lo": -0.020111368724678676,
+   "hi": -0.004370725563919222
+  }
+ },
+ "ctx": {
+  "mean_norm_kbar": 0.5896504382142795,
+  "mean_norm_g": 12.336787684660614,
+  "mean_norm_kbar_over_g": 0.048363518143675656
+ }
+}

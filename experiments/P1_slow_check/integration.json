@@ -1,0 +1,10 @@
+{
+ "loss_no_slow": 7.21875,
+ "slow_layers": 8,
+ "slow_params_total": 2097152,
+ "loss_with_slow_init": 7.21875,
+ "aux_loss_init": 48.0,
+ "loss_bitwise_equal_init": true,
+ "grad_Rv_nonzero_layers": 8,
+ "grad_finite": true
+}

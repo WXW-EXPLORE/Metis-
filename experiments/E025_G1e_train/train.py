@@ -101,6 +101,16 @@ def main():
     ap.add_argument("--max_train_tokens", type=int, default=None)
     ap.add_argument("--readout_den", choices=["orig", "abs"], default="orig")
     ap.add_argument("--pilot", action="store_true", help="E029：用第 5 个对话作 pilot 评测，不读测试集")
+    ap.add_argument("--slow_rank", type=int, default=0, help="P1 慢层秩（0 = 关闭）")
+    ap.add_argument("--slow_alpha", type=float, default=0.1, help="P1 规律项权重 α")
+    ap.add_argument("--slow_shuffle", action="store_true", help="P1_shuf：训练时打乱每个 episode 的记忆 chunk 顺序（无规律对照）")
+    ap.add_argument("--slow_context", choices=["token", "chunk"], default="token", help="E047：预测上下文（token = P1 原行为；chunk = 前一 chunk 平均键）")
+    ap.add_argument("--slow_init", default=None, help="E047：阶段 A 的 M_v 初始化文件（save_slow_state 的输出）")
+    ap.add_argument("--slow_freeze_M", action="store_true", help="E047 冻结对照：冻结 M_v，B 仍可训练")
+    ap.add_argument("--slow_ablation", action="store_true", help="E047：训练后额外评测关闭慢层预测的 NLL（使用量）")
+    ap.add_argument("--p0_scale", type=float, default=1.0, help="RLS 先验 P0 = p0_scale·kv·I（E041）")
+    ap.add_argument("--freeze_gates", action="store_true", help="E034：冻结 GDN 的遗忘/写入门控（默认关闭）")
+    ap.add_argument("--mn_scale", type=float, default=1.0, help="有效 mem_norm 缩放 1+weight（设为 s 即 weight=s-1）。默认 1.0（Qwen 原始零初始化，修订见 docs/design_revision_mn_scale.md）；2.0 复现修订前的结果")
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
     out = Path(args.out); out.mkdir(parents=True, exist_ok=True)
@@ -130,7 +140,7 @@ def main():
     if args.arm == "GDN":
         pass   # 原版 GDN 记忆（不替换），门控参数保持可训练
     elif args.arm == "K1_full":
-        install_banked(model, lam=args.lam, readout_den=args.readout_den)
+        install_banked(model, lam=args.lam, readout_den=args.readout_den, p0_scale=args.p0_scale)
     else:
         proto = torch.load(args.prototypes, weights_only=False)
         centers = proto["C_cl"][args.seed] if args.arm == "K4_CL_cons" else proto["C_rand"][args.seed]
@@ -138,11 +148,23 @@ def main():
         Qs = [q.to(dev) for q in proto["Q"]]
         install_banked(model, Q=Qs, centers=centers, lam=args.lam, K=K, kd=KD, readout_den=args.readout_den)
     E13.reinit_memory(model)
+    if args.slow_rank > 0:
+        from holistic.slow_layer import install_slow
+        assert args.arm == "K1_full" and args.readout_den == "abs", "slow layer requires K1_full with abs readout"
+        install_slow(model, rank=args.slow_rank, context=args.slow_context)
+        if args.slow_init:
+            from holistic.slow_layer import load_slow_init
+            print(f"slow init from {args.slow_init} (freeze_M={args.slow_freeze_M})", flush=True)
+            load_slow_init(model, args.slow_init, freeze_M=args.slow_freeze_M)
+    if args.mn_scale is not None:  # 默认总是应用
+        for blk in model.model.metis_blocks:
+            if blk.local_memory is not None:
+                blk.mem_norm.weight.data.fill_(args.mn_scale - 1.0)
     params = []
     for name, p in model.named_parameters():
         if not p.requires_grad:
             continue
-        if args.arm != "GDN" and any(g in name for g in GATE_NAMES):
+        if (args.arm != "GDN" or args.freeze_gates) and any(g in name for g in GATE_NAMES):
             p.requires_grad = False
             continue
         params.append(p)
@@ -168,10 +190,21 @@ def main():
         opt.zero_grad(set_to_none=True)
         losses = []
         for _ in range(args.accum):
-            loss = E13.episode_loss(model, tok, dev, train_eps[ep_idx]); ep_idx += 1
+            ep = train_eps[ep_idx]; ep_idx += 1
+            if args.slow_shuffle:
+                # P1_shuf（无规律对照）：打乱本 episode 的记忆 chunk 顺序（破坏跨会话规律），仅用于训练
+                ep = dict(ep); ep["memory_chunks"] = list(ep["memory_chunks"])
+                rng.shuffle(ep["memory_chunks"])
+            loss = E13.episode_loss(model, tok, dev, ep)
             if not torch.isfinite(loss):
                 raise RuntimeError(f"non-finite training loss at step {step}; stopping (no tuning to hide it)")
-            (loss / args.accum).backward()
+            total = loss
+            if args.slow_rank > 0:
+                from holistic.slow_layer import pop_aux
+                aux = pop_aux(model)
+                if aux is not None:
+                    total = loss + args.slow_alpha * aux
+            (total / args.accum).backward()
             losses.append(float(loss.item()))
         gnorm = torch.nn.utils.clip_grad_norm_(params, 1.0)
         if not torch.isfinite(gnorm):
@@ -181,6 +214,9 @@ def main():
                "lr": lr_at(step - 1), "elapsed_s": time.time() - t0}
         if step % args.eval_every == 0 or step == args.steps:
             ev = E13.evaluate(model, tok, dev, val_eps)
+            if args.slow_rank > 0:
+                from holistic.slow_layer import pop_aux
+                pop_aux(model)  # 评测产生的规律项不参与训练
             rec["val_nll"] = ev["nll_mean"]; rec["val_n_nonfinite"] = ev["n_nonfinite"]
             print(f"step {step} val nll={ev['nll_mean']:.4f}", flush=True)
         log.append(rec)
@@ -192,7 +228,20 @@ def main():
     final = E13.evaluate(model, tok, dev, val_eps, per_episode=pe)
     (out / "val_episode_nll_final.json").write_text(json.dumps(pe, indent=1))
     shares = write_only_counts(model, tok, dev, val_eps) if args.arm != "K1_full" else [1.0]
-    summary = {"arm": args.arm, "seed": args.seed, "init_val_nll": init_eval["nll_mean"],
+    if args.slow_rank > 0:
+        from holistic.slow_layer import set_slow_enabled, save_slow_state, pop_aux
+        save_slow_state(model, out / "slow_state.pt")
+        if args.slow_ablation:
+            set_slow_enabled(model, False)
+            abl = E13.evaluate(model, tok, dev, val_eps)
+            set_slow_enabled(model, True)
+            pop_aux(model)  # 评测产生的规律项不参与训练（同 evaluate 循环中的处理）
+            ablation_nll = abl["nll_mean"]
+        else:
+            ablation_nll = None
+    else:
+        ablation_nll = None
+    summary = {"ablation_nll": ablation_nll, "arm": args.arm, "seed": args.seed, "init_val_nll": init_eval["nll_mean"],
                "final_val_nll": final["nll_mean"], "final_n_nonfinite": final["n_nonfinite"],
                "trainable_params": n_params, "steps": args.steps, "accum": args.accum, "lr": args.lr,
                "lam": args.lam, "n_val": len(val_eps), "post_train_bank_share": shares,

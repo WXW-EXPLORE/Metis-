@@ -1,0 +1,24 @@
+Loading checkpoint: /hy-tmp/metis-models/Metis-4B
+Device: cuda; dtype: torch.bfloat16
+Current Triton version 3.1.0 is below the recommended 3.2.0 version. Errors may occur and these issues will not be fixed. Please consider upgrading Triton.
+Loading weights:   0%|          | 0/507 [00:00<?, ?it/s]Loading weights:  86%|████████▌ | 435/507 [00:00<00:00, 4317.82it/s]Loading weights: 100%|██████████| 507/507 [00:00<00:00, 4327.69it/s]
+Loading tokenizer: /hy-tmp/metis-models/Metis-4B
+Parameters: total=4,967,375,888; trainable=4,967,375,888
+Token indices sequence length is longer than the specified maximum sequence length for this model (1222013 > 262144). Running this sequence through the model will result in indexing errors
+PG19 layer 0 {'R_ord': 0.7013, 'R_shuf': 0.7563, 'S': 0.055, 'n_fit_tokens': 197945}
+PG19 layer 1 {'R_ord': 0.761, 'R_shuf': 0.8072, 'S': 0.0462, 'n_fit_tokens': 197945}
+PG19 layer 2 {'R_ord': 0.6731, 'R_shuf': 0.7171, 'S': 0.044, 'n_fit_tokens': 197945}
+PG19 layer 3 {'R_ord': 0.7584, 'R_shuf': 0.7922, 'S': 0.0338, 'n_fit_tokens': 197945}
+PG19 layer 4 {'R_ord': 0.8474, 'R_shuf': 0.8813, 'S': 0.0339, 'n_fit_tokens': 197945}
+PG19 layer 5 {'R_ord': 0.8868, 'R_shuf': 0.9004, 'S': 0.0136, 'n_fit_tokens': 197945}
+PG19 layer 6 {'R_ord': 0.9086, 'R_shuf': 0.9232, 'S': 0.0146, 'n_fit_tokens': 197945}
+PG19 layer 7 {'R_ord': 0.7372, 'R_shuf': 0.7544, 'S': 0.0173, 'n_fit_tokens': 197945}
+LoCoMo layer 0 {'R_ord': 0.5908, 'R_shuf': 0.7632, 'S': 0.1724, 'n_fit_tokens': 163415}
+LoCoMo layer 1 {'R_ord': 0.6927, 'R_shuf': 0.8318, 'S': 0.1391, 'n_fit_tokens': 181000}
+LoCoMo layer 2 {'R_ord': 0.6396, 'R_shuf': 0.7607, 'S': 0.1211, 'n_fit_tokens': 179946}
+LoCoMo layer 3 {'R_ord': 0.6523, 'R_shuf': 0.7857, 'S': 0.1334, 'n_fit_tokens': 180212}
+LoCoMo layer 4 {'R_ord': 0.8373, 'R_shuf': 0.9114, 'S': 0.0741, 'n_fit_tokens': 193569}
+LoCoMo layer 5 {'R_ord': 0.8893, 'R_shuf': 0.9337, 'S': 0.0444, 'n_fit_tokens': 170372}
+LoCoMo layer 6 {'R_ord': 0.9203, 'R_shuf': 0.9466, 'S': 0.0263, 'n_fit_tokens': 172533}
+LoCoMo layer 7 {'R_ord': 0.7475, 'R_shuf': 0.8076, 'S': 0.0601, 'n_fit_tokens': 164518}
+wrote /root/Metis-/experiments/E045_data_probe/result.json

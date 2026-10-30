@@ -1,0 +1,24 @@
+Loading checkpoint: /hy-tmp/metis-models/Metis-4B
+Device: cuda; dtype: torch.bfloat16
+Current Triton version 3.1.0 is below the recommended 3.2.0 version. Errors may occur and these issues will not be fixed. Please consider upgrading Triton.
+Loading weights:   0%|          | 0/507 [00:00<?, ?it/s]Loading weights:  87%|████████▋ | 440/507 [00:00<00:00, 4395.93it/s]Loading weights: 100%|██████████| 507/507 [00:00<00:00, 4381.42it/s]
+Loading tokenizer: /hy-tmp/metis-models/Metis-4B
+Parameters: total=4,967,375,888; trainable=4,967,375,888
+Token indices sequence length is longer than the specified maximum sequence length for this model (1222013 > 262144). Running this sequence through the model will result in indexing errors
+PG19 layer 0 {'1': 0.0859, '2': 0.025, '4': 0.0249, '8': -0.0006}
+PG19 layer 1 {'1': 0.3872, '2': 0.34, '4': 0.2276, '8': 0.2908}
+PG19 layer 2 {'1': 0.3803, '2': 0.3097, '4': 0.2053, '8': 0.3417}
+PG19 layer 3 {'1': 0.3509, '2': 0.2851, '4': 0.2089, '8': 0.3598}
+PG19 layer 4 {'1': 0.3293, '2': 0.2728, '4': 0.2068, '8': 0.3086}
+PG19 layer 5 {'1': 0.3263, '2': 0.2755, '4': 0.2186, '8': 0.3149}
+PG19 layer 6 {'1': 0.2974, '2': 0.2481, '4': 0.1915, '8': 0.2764}
+PG19 layer 7 {'1': 0.2221, '2': 0.1755, '4': 0.1339, '8': 0.1879}
+LoCoMo layer 0 {'1': 0.1768, '2': 0.1514, '4': -0.2309, '8': -1.3407}
+LoCoMo layer 1 {'1': 0.4382, '2': 0.6494, '4': 0.5619, '8': 0.9311}
+LoCoMo layer 2 {'1': 0.3146, '2': 0.5324, '4': 0.8727, '8': 0.704}
+LoCoMo layer 3 {'1': 0.3746, '2': 0.5572, '4': 0.641, '8': 0.3115}
+LoCoMo layer 4 {'1': 0.3008, '2': 0.3651, '4': 0.5204, '8': 0.2382}
+LoCoMo layer 5 {'1': 0.2399, '2': 0.3011, '4': 0.3565, '8': 0.3438}
+LoCoMo layer 6 {'1': 0.2284, '2': 0.3051, '4': 0.3771, '8': 0.0751}
+LoCoMo layer 7 {'1': 0.2476, '2': 0.2719, '4': 0.3912, '8': 0.4034}
+wrote /root/Metis-/experiments/E046_crosschunk/result.json

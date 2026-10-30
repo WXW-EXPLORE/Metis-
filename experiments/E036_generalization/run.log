@@ -1,0 +1,9 @@
+layer 3: R_held 0.3179  R_self 0.2866  L9_held 0.5937  L9_self 0.5902  L1_held 0.5783  L1_self 0.5743
+layer 7: R_held 0.3561  R_self 0.3091  L9_held 0.6918  L9_self 0.6882  L1_held 0.6644  L1_self 0.6595
+layer 11: R_held 0.3321  R_self 0.2934  L9_held 0.6435  L9_self 0.6395  L1_held 0.6120  L1_self 0.6069
+layer 15: R_held 0.3537  R_self 0.3152  L9_held 0.7250  L9_self 0.7222  L1_held 0.6835  L1_self 0.6798
+layer 19: R_held 0.4919  R_self 0.4151  L9_held 0.8455  L9_self 0.8421  L1_held 0.8293  L1_self 0.8252
+layer 23: R_held 0.5315  R_self 0.4334  L9_held 0.8744  L9_self 0.8689  L1_held 0.8610  L1_self 0.8540
+layer 27: R_held 0.5107  R_self 0.4161  L9_held 0.8797  L9_self 0.8732  L1_held 0.8684  L1_self 0.8605
+layer 31: R_held 0.3872  R_self 0.3361  L9_held 0.7316  L9_self 0.7282  L1_held 0.7028  L1_self 0.6984
+wrote /root/Metis-/experiments/E036_generalization/result.json

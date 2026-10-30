@@ -1,0 +1,11 @@
+write episodes 138, calib 69 (locomo_conv-42), eval 66 (locomo_conv-43), recent 2
+fp32-vs-fp64 relative state difference after 20 chunks: 6.092e-05
+layer 3: R cross 0.1952 recent 0.1222  L9 cross 0.5676 recent 0.5522  L1 cross 0.3345 recent 0.3049
+layer 7: R cross 0.3009 recent 0.1497  L9 cross 0.6515 recent 0.5781  L1 cross 0.4072 recent 0.3575
+layer 11: R cross 0.2712 recent 0.1363  L9 cross 0.6240 recent 0.5326  L1 cross 0.3939 recent 0.3315
+layer 15: R cross 0.2919 recent 0.1234  L9 cross 0.6890 recent 0.5607  L1 cross 0.4499 recent 0.3323
+layer 19: R cross 0.3612 recent 0.1935  L9 cross 0.8429 recent 0.7867  L1 cross 0.5592 recent 0.4952
+layer 23: R cross 0.3891 recent 0.1985  L9 cross 0.8692 recent 0.8134  L1 cross 0.5792 recent 0.5257
+layer 27: R cross 0.3670 recent 0.2076  L9 cross 0.8661 recent 0.8092  L1 cross 0.5513 recent 0.5262
+layer 31: R cross 0.3299 recent 0.1744  L9 cross 0.7241 recent 0.6707  L1 cross 0.5010 recent 0.4439
+wrote /root/Metis-/experiments/E037_cross_conv/result.json

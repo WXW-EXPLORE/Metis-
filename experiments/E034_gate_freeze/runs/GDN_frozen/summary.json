@@ -1,0 +1,21 @@
+{
+ "arm": "GDN",
+ "seed": 10,
+ "init_val_nll": 7.281796875,
+ "final_val_nll": 3.003134765625,
+ "final_n_nonfinite": 0,
+ "trainable_params": 125884416,
+ "steps": 300,
+ "accum": 4,
+ "lr": 0.0001,
+ "lam": 0.9,
+ "n_val": 100,
+ "post_train_bank_share": [
+  NaN,
+  NaN,
+  NaN,
+  NaN
+ ],
+ "max_bank_share": NaN,
+ "elapsed_s": 1250.713669538498
+}

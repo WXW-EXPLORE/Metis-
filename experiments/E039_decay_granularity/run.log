@@ -1,0 +1,10 @@
+n_bar=362.339  lam_tok=0.999709  (per-chunk 0.9 matched on average)
+layer 3: R_chunk 0.2652  R_tok 0.2670  L_chunk 0.5890  L_tok 0.5940
+layer 7: R_chunk 0.2881  R_tok 0.2890  L_chunk 0.6792  L_tok 0.6863
+layer 11: R_chunk 0.2731  R_tok 0.2739  L_chunk 0.6270  L_tok 0.6327
+layer 15: R_chunk 0.2919  R_tok 0.2927  L_chunk 0.7043  L_tok 0.7008
+layer 19: R_chunk 0.3920  R_tok 0.3916  L_chunk 0.8384  L_tok 0.8407
+layer 23: R_chunk 0.4112  R_tok 0.4134  L_chunk 0.8685  L_tok 0.8699
+layer 27: R_chunk 0.3932  R_tok 0.3954  L_chunk 0.8743  L_tok 0.8758
+layer 31: R_chunk 0.3158  R_tok 0.3184  L_chunk 0.7218  L_tok 0.7197
+wrote /root/Metis-/experiments/E039_decay_granularity/result.json

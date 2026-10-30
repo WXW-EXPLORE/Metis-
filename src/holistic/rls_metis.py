@@ -68,6 +68,12 @@ def rls_read(lm, q, mode="orig"):
         den = readout_denominator(torch.matmul(q_2d, lm._key_state), mode)
         return (num / den).view(bsz, seq_len, lm.q_dim).contiguous()
     num = torch.matmul(q_flat, lm._state)
+    slow = getattr(lm, "_slow_ref", None)
+    if slow is not None:
+        # P1 慢层读出补偿 M_v (B q)，加在分子上（设计 §9）；仅 abs 分母、num_kv_groups = 1 支持
+        if mode != "abs":
+            raise ValueError("slow layer requires readout_den='abs'")
+        num = num + slow.read_compensation(q_flat)
     den = readout_denominator(torch.matmul(q_flat, lm._key_state), mode)
     return (num / den).contiguous()
 
@@ -84,7 +90,26 @@ def _rls_apply(mod, lam, kv):
         v = mod.W_v(h_normed)
         n_sel = (weights > 0).sum(dim=1, keepdim=True).clamp(min=1).to(weights.dtype)
         w = weights * n_sel                                        # 被选 token 为 1，未选为 0
+        fresh = getattr(local_memory, "_state", None) is None
         _ensure_rls_state(local_memory, kappa.shape[0], kv, kappa.device)
+        slow = getattr(mod, "slow", None)
+        if slow is not None:
+            # P1 慢层：写入残差 r = v − M_v κ_prev，并记录规律项（设计 §9）。episode 开始时前驱键为零。
+            kn = kappa * (kv ** 0.5)                                 # 单位键
+            if getattr(mod, "_slow_context", "token") == "chunk":
+                # E047 §0.3：整个 chunk 共用前一 chunk 的平均单位键作为预测上下文（跨 chunk 规律）
+                last = torch.zeros_like(kn[:, :1]) if fresh or mod._slow_last is None else mod._slow_last
+                pred = slow.predict(last).expand_as(v)
+                mod._slow_last = kn.mean(dim=1, keepdim=True).detach()
+            else:
+                last = torch.zeros_like(kn[:, :1]) if fresh or mod._slow_last is None else mod._slow_last
+                prev = torch.cat([last, kn[:, :-1]], dim=1)
+                pred = slow.predict(prev)
+                mod._slow_last = kn[:, -1:].detach()
+            sel = (w > 0).to(v.dtype)
+            err = ((v - pred).pow(2).sum(-1) / v.pow(2).sum(-1).clamp_min(1e-12))   # (B,T)
+            mod._slow_aux.append((err * sel).sum() / sel.sum().clamp_min(1.0))
+            v = v - pred
         M, P, z = local_memory.rls_state()
         M, P, z = rls_commit_update(M, P, z, kappa, v, w, lam, p_max=kv * kv)
         local_memory.rls_set(M, P, z)
@@ -94,13 +119,15 @@ def _rls_apply(mod, lam, kv):
 def _ensure_rls_state(local_memory, bsz, kv, device):
     """状态为空时创建 fp32 零状态与 P = kv * I（先验与 Metis 键尺度 1/sqrt(kv) 对应，见 _rls_apply）。"""
     if getattr(local_memory, "_state", None) is None:
+        p0 = getattr(local_memory, "_p0_scale", 1.0)
         local_memory._state = torch.zeros(bsz, kv, kv, device=device, dtype=torch.float32)
         local_memory._key_state = torch.zeros(bsz, kv, 1, device=device, dtype=torch.float32)
-        local_memory._P = (kv * torch.eye(kv, device=device, dtype=torch.float32)).expand(bsz, kv, kv).clone()
+        local_memory._P = (p0 * kv * torch.eye(kv, device=device, dtype=torch.float32)).expand(bsz, kv, kv).clone()
 
 
-def install_rls(model, lam=0.9, readout_den="orig"):
-    """把模型的记忆换为 RLS。返回被替换的层数。readout_den 见 readout_denominator（默认 orig，与原版一致）。"""
+def install_rls(model, lam=0.9, readout_den="orig", p0_scale=1.0):
+    """把模型的记忆换为 RLS。返回被替换的层数。readout_den 见 readout_denominator（默认 orig，与原版一致）。
+    p0_scale：先验协方差 P0 = p0_scale · kv · I（默认 1.0，与修订前一致；E041 调节用）。"""
     n = 0
     for block in model.model.metis_blocks:
         lm = block.local_memory
@@ -108,6 +135,7 @@ def install_rls(model, lam=0.9, readout_den="orig"):
         if lm is None or hm is None:
             continue
         kv = lm.kv_dim
+        lm._p0_scale = float(p0_scale)
 
         def rls_state(_lm=lm):
             return _lm._state, _lm._P, _lm._key_state

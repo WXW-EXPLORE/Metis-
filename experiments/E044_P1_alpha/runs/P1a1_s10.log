@@ -1,0 +1,365 @@
+Loading checkpoint: /hy-tmp/metis-models/Metis-4B
+Device: cuda; dtype: torch.bfloat16
+Current Triton version 3.1.0 is below the recommended 3.2.0 version. Errors may occur and these issues will not be fixed. Please consider upgrading Triton.
+Loading weights:   0%|          | 0/507 [00:00<?, ?it/s]Loading weights:  85%|████████▍ | 430/507 [00:00<00:00, 4296.52it/s]Loading weights: 100%|██████████| 507/507 [00:00<00:00, 4397.95it/s]
+Loading tokenizer: /hy-tmp/metis-models/Metis-4B
+Parameters: total=4,967,375,888; trainable=4,967,375,888
+max_train_tokens=3000: fit rows 579 -> 552
+arm=K1_full seed=10 trainable tensors=80 params=127,981,568
+/hy-tmp/venv-metis/lib/python3.11/site-packages/fla/ops/gated_delta_rule/chunk.py:322: UserWarning: Input tensor shape suggests potential format mismatch: seq_len (27) < num_heads (32). This may indicate the inputs were passed in head-first format [B, H, T, ...] when head_first=False was specified. Please verify your input tensor format matches the expected shape [B, T, H, ...].
+  warnings.warn(
+/hy-tmp/venv-metis/lib/python3.11/site-packages/fla/ops/utils/cumsum.py:397: UserWarning: Input tensor shape suggests potential format mismatch: seq_len (27) < num_heads (32). This may indicate the inputs were passed in head-first format [B, H, T, ...] when head_first=False was specified. Please verify your input tensor format matches the expected shape [B, T, H, ...].
+  warnings.warn(
+/hy-tmp/venv-metis/lib/python3.11/site-packages/fla/ops/gated_delta_rule/chunk.py:322: UserWarning: Input tensor shape suggests potential format mismatch: seq_len (28) < num_heads (32). This may indicate the inputs were passed in head-first format [B, H, T, ...] when head_first=False was specified. Please verify your input tensor format matches the expected shape [B, T, H, ...].
+  warnings.warn(
+/hy-tmp/venv-metis/lib/python3.11/site-packages/fla/ops/utils/cumsum.py:397: UserWarning: Input tensor shape suggests potential format mismatch: seq_len (28) < num_heads (32). This may indicate the inputs were passed in head-first format [B, H, T, ...] when head_first=False was specified. Please verify your input tensor format matches the expected shape [B, T, H, ...].
+  warnings.warn(
+/hy-tmp/venv-metis/lib/python3.11/site-packages/fla/ops/gated_delta_rule/chunk.py:322: UserWarning: Input tensor shape suggests potential format mismatch: seq_len (29) < num_heads (32). This may indicate the inputs were passed in head-first format [B, H, T, ...] when head_first=False was specified. Please verify your input tensor format matches the expected shape [B, T, H, ...].
+  warnings.warn(
+/hy-tmp/venv-metis/lib/python3.11/site-packages/fla/ops/utils/cumsum.py:397: UserWarning: Input tensor shape suggests potential format mismatch: seq_len (29) < num_heads (32). This may indicate the inputs were passed in head-first format [B, H, T, ...] when head_first=False was specified. Please verify your input tensor format matches the expected shape [B, T, H, ...].
+  warnings.warn(
+/hy-tmp/venv-metis/lib/python3.11/site-packages/fla/ops/gated_delta_rule/chunk.py:322: UserWarning: Input tensor shape suggests potential format mismatch: seq_len (22) < num_heads (32). This may indicate the inputs were passed in head-first format [B, H, T, ...] when head_first=False was specified. Please verify your input tensor format matches the expected shape [B, T, H, ...].
+  warnings.warn(
+/hy-tmp/venv-metis/lib/python3.11/site-packages/fla/ops/utils/cumsum.py:397: UserWarning: Input tensor shape suggests potential format mismatch: seq_len (22) < num_heads (32). This may indicate the inputs were passed in head-first format [B, H, T, ...] when head_first=False was specified. Please verify your input tensor format matches the expected shape [B, T, H, ...].
+  warnings.warn(
+/hy-tmp/venv-metis/lib/python3.11/site-packages/fla/ops/gated_delta_rule/chunk.py:322: UserWarning: Input tensor shape suggests potential format mismatch: seq_len (23) < num_heads (32). This may indicate the inputs were passed in head-first format [B, H, T, ...] when head_first=False was specified. Please verify your input tensor format matches the expected shape [B, T, H, ...].
+  warnings.warn(
+/hy-tmp/venv-metis/lib/python3.11/site-packages/fla/ops/utils/cumsum.py:397: UserWarning: Input tensor shape suggests potential format mismatch: seq_len (23) < num_heads (32). This may indicate the inputs were passed in head-first format [B, H, T, ...] when head_first=False was specified. Please verify your input tensor format matches the expected shape [B, T, H, ...].
+  warnings.warn(
+/hy-tmp/venv-metis/lib/python3.11/site-packages/fla/ops/gated_delta_rule/chunk.py:322: UserWarning: Input tensor shape suggests potential format mismatch: seq_len (24) < num_heads (32). This may indicate the inputs were passed in head-first format [B, H, T, ...] when head_first=False was specified. Please verify your input tensor format matches the expected shape [B, T, H, ...].
+  warnings.warn(
+/hy-tmp/venv-metis/lib/python3.11/site-packages/fla/ops/utils/cumsum.py:397: UserWarning: Input tensor shape suggests potential format mismatch: seq_len (24) < num_heads (32). This may indicate the inputs were passed in head-first format [B, H, T, ...] when head_first=False was specified. Please verify your input tensor format matches the expected shape [B, T, H, ...].
+  warnings.warn(
+/hy-tmp/venv-metis/lib/python3.11/site-packages/fla/ops/gated_delta_rule/chunk.py:322: UserWarning: Input tensor shape suggests potential format mismatch: seq_len (30) < num_heads (32). This may indicate the inputs were passed in head-first format [B, H, T, ...] when head_first=False was specified. Please verify your input tensor format matches the expected shape [B, T, H, ...].
+  warnings.warn(
+/hy-tmp/venv-metis/lib/python3.11/site-packages/fla/ops/utils/cumsum.py:397: UserWarning: Input tensor shape suggests potential format mismatch: seq_len (30) < num_heads (32). This may indicate the inputs were passed in head-first format [B, H, T, ...] when head_first=False was specified. Please verify your input tensor format matches the expected shape [B, T, H, ...].
+  warnings.warn(
+/hy-tmp/venv-metis/lib/python3.11/site-packages/fla/ops/gated_delta_rule/chunk.py:322: UserWarning: Input tensor shape suggests potential format mismatch: seq_len (21) < num_heads (32). This may indicate the inputs were passed in head-first format [B, H, T, ...] when head_first=False was specified. Please verify your input tensor format matches the expected shape [B, T, H, ...].
+  warnings.warn(
+/hy-tmp/venv-metis/lib/python3.11/site-packages/fla/ops/utils/cumsum.py:397: UserWarning: Input tensor shape suggests potential format mismatch: seq_len (21) < num_heads (32). This may indicate the inputs were passed in head-first format [B, H, T, ...] when head_first=False was specified. Please verify your input tensor format matches the expected shape [B, T, H, ...].
+  warnings.warn(
+/hy-tmp/venv-metis/lib/python3.11/site-packages/fla/ops/gated_delta_rule/chunk.py:322: UserWarning: Input tensor shape suggests potential format mismatch: seq_len (26) < num_heads (32). This may indicate the inputs were passed in head-first format [B, H, T, ...] when head_first=False was specified. Please verify your input tensor format matches the expected shape [B, T, H, ...].
+  warnings.warn(
+/hy-tmp/venv-metis/lib/python3.11/site-packages/fla/ops/utils/cumsum.py:397: UserWarning: Input tensor shape suggests potential format mismatch: seq_len (26) < num_heads (32). This may indicate the inputs were passed in head-first format [B, H, T, ...] when head_first=False was specified. Please verify your input tensor format matches the expected shape [B, T, H, ...].
+  warnings.warn(
+/hy-tmp/venv-metis/lib/python3.11/site-packages/fla/ops/gated_delta_rule/chunk.py:322: UserWarning: Input tensor shape suggests potential format mismatch: seq_len (25) < num_heads (32). This may indicate the inputs were passed in head-first format [B, H, T, ...] when head_first=False was specified. Please verify your input tensor format matches the expected shape [B, T, H, ...].
+  warnings.warn(
+/hy-tmp/venv-metis/lib/python3.11/site-packages/fla/ops/utils/cumsum.py:397: UserWarning: Input tensor shape suggests potential format mismatch: seq_len (25) < num_heads (32). This may indicate the inputs were passed in head-first format [B, H, T, ...] when head_first=False was specified. Please verify your input tensor format matches the expected shape [B, T, H, ...].
+  warnings.warn(
+/hy-tmp/venv-metis/lib/python3.11/site-packages/fla/ops/gated_delta_rule/chunk.py:322: UserWarning: Input tensor shape suggests potential format mismatch: seq_len (31) < num_heads (32). This may indicate the inputs were passed in head-first format [B, H, T, ...] when head_first=False was specified. Please verify your input tensor format matches the expected shape [B, T, H, ...].
+  warnings.warn(
+/hy-tmp/venv-metis/lib/python3.11/site-packages/fla/ops/utils/cumsum.py:397: UserWarning: Input tensor shape suggests potential format mismatch: seq_len (31) < num_heads (32). This may indicate the inputs were passed in head-first format [B, H, T, ...] when head_first=False was specified. Please verify your input tensor format matches the expected shape [B, T, H, ...].
+  warnings.warn(
+step 0 val nll=6.1958
+step 1 train nll=5.4492 gnorm=385.142 t=246s
+step 2 train nll=5.7734 gnorm=232.871 t=271s
+step 3 train nll=6.5117 gnorm=571.166 t=281s
+step 4 train nll=6.6328 gnorm=447.316 t=284s
+step 5 train nll=4.5195 gnorm=186.147 t=290s
+step 6 train nll=5.5703 gnorm=265.005 t=295s
+step 7 train nll=4.6953 gnorm=256.272 t=298s
+step 8 train nll=4.6816 gnorm=197.320 t=301s
+step 9 train nll=3.2383 gnorm=107.022 t=306s
+step 10 train nll=3.1758 gnorm=131.322 t=310s
+step 11 train nll=3.4199 gnorm=114.667 t=313s
+step 12 train nll=2.8691 gnorm=94.613 t=317s
+step 13 train nll=2.6602 gnorm=70.073 t=320s
+step 14 train nll=5.0547 gnorm=96.343 t=323s
+step 15 train nll=4.1602 gnorm=71.332 t=326s
+step 16 train nll=4.3711 gnorm=56.275 t=330s
+step 17 train nll=3.7578 gnorm=67.151 t=335s
+step 18 train nll=3.1445 gnorm=67.832 t=338s
+step 19 train nll=3.5312 gnorm=58.446 t=341s
+step 20 train nll=2.2139 gnorm=34.926 t=344s
+step 21 train nll=2.5625 gnorm=29.266 t=347s
+step 22 train nll=4.2188 gnorm=57.380 t=350s
+step 23 train nll=3.8516 gnorm=35.157 t=353s
+step 24 train nll=1.3164 gnorm=28.640 t=357s
+step 25 train nll=2.7051 gnorm=32.531 t=359s
+step 26 train nll=2.7070 gnorm=30.828 t=362s
+step 27 train nll=4.0547 gnorm=94.672 t=366s
+step 28 train nll=2.5762 gnorm=29.150 t=369s
+step 29 train nll=2.4365 gnorm=28.415 t=374s
+step 30 train nll=2.8633 gnorm=38.976 t=377s
+step 31 train nll=3.4980 gnorm=26.506 t=381s
+step 32 train nll=3.2617 gnorm=47.015 t=385s
+step 33 train nll=3.6328 gnorm=39.370 t=388s
+step 34 train nll=2.2422 gnorm=14.135 t=392s
+step 35 train nll=3.1211 gnorm=21.920 t=396s
+step 36 train nll=3.5195 gnorm=44.174 t=399s
+step 37 train nll=4.3867 gnorm=27.445 t=403s
+step 38 train nll=2.8535 gnorm=19.011 t=407s
+step 39 train nll=2.5254 gnorm=30.904 t=411s
+step 40 train nll=2.5039 gnorm=26.229 t=414s
+step 41 train nll=3.5059 gnorm=40.044 t=418s
+/hy-tmp/venv-metis/lib/python3.11/site-packages/fla/ops/gated_delta_rule/chunk.py:322: UserWarning: Input tensor shape suggests potential format mismatch: seq_len (19) < num_heads (32). This may indicate the inputs were passed in head-first format [B, H, T, ...] when head_first=False was specified. Please verify your input tensor format matches the expected shape [B, T, H, ...].
+  warnings.warn(
+/hy-tmp/venv-metis/lib/python3.11/site-packages/fla/ops/utils/cumsum.py:397: UserWarning: Input tensor shape suggests potential format mismatch: seq_len (19) < num_heads (32). This may indicate the inputs were passed in head-first format [B, H, T, ...] when head_first=False was specified. Please verify your input tensor format matches the expected shape [B, T, H, ...].
+  warnings.warn(
+step 42 train nll=2.1328 gnorm=18.309 t=421s
+step 43 train nll=4.3750 gnorm=37.685 t=425s
+step 44 train nll=2.9609 gnorm=22.924 t=428s
+step 45 train nll=2.5625 gnorm=12.132 t=431s
+step 46 train nll=2.5566 gnorm=13.993 t=434s
+step 47 train nll=3.5322 gnorm=22.293 t=438s
+step 48 train nll=2.9258 gnorm=21.465 t=444s
+step 49 train nll=5.3496 gnorm=26.600 t=447s
+step 50 train nll=2.2559 gnorm=10.788 t=451s
+step 51 train nll=3.2812 gnorm=37.772 t=455s
+step 52 train nll=2.3203 gnorm=12.601 t=459s
+step 53 train nll=2.7070 gnorm=14.822 t=462s
+step 54 train nll=2.3789 gnorm=23.593 t=465s
+step 55 train nll=4.0225 gnorm=21.843 t=469s
+step 56 train nll=3.1465 gnorm=14.399 t=472s
+step 57 train nll=3.0527 gnorm=48.462 t=476s
+step 58 train nll=3.5742 gnorm=14.103 t=479s
+step 59 train nll=3.0801 gnorm=22.473 t=482s
+/hy-tmp/venv-metis/lib/python3.11/site-packages/fla/ops/gated_delta_rule/chunk.py:322: UserWarning: Input tensor shape suggests potential format mismatch: seq_len (20) < num_heads (32). This may indicate the inputs were passed in head-first format [B, H, T, ...] when head_first=False was specified. Please verify your input tensor format matches the expected shape [B, T, H, ...].
+  warnings.warn(
+/hy-tmp/venv-metis/lib/python3.11/site-packages/fla/ops/utils/cumsum.py:397: UserWarning: Input tensor shape suggests potential format mismatch: seq_len (20) < num_heads (32). This may indicate the inputs were passed in head-first format [B, H, T, ...] when head_first=False was specified. Please verify your input tensor format matches the expected shape [B, T, H, ...].
+  warnings.warn(
+step 60 train nll=2.9941 gnorm=17.604 t=486s
+step 61 train nll=3.8555 gnorm=26.712 t=489s
+step 62 train nll=2.8242 gnorm=19.745 t=493s
+step 63 train nll=3.0254 gnorm=24.423 t=497s
+step 64 train nll=3.7695 gnorm=14.978 t=501s
+step 65 train nll=2.6504 gnorm=27.229 t=504s
+step 66 train nll=3.2617 gnorm=14.894 t=508s
+step 67 train nll=3.6992 gnorm=16.030 t=514s
+step 68 train nll=2.0938 gnorm=6.977 t=517s
+step 69 train nll=2.8125 gnorm=15.851 t=520s
+step 70 train nll=2.2246 gnorm=8.453 t=524s
+step 71 train nll=2.4727 gnorm=15.200 t=528s
+step 72 train nll=2.5703 gnorm=14.292 t=531s
+step 73 train nll=2.5938 gnorm=12.206 t=535s
+step 74 train nll=4.4980 gnorm=18.317 t=538s
+step 75 train nll=2.9609 gnorm=25.213 t=542s
+step 76 train nll=2.6914 gnorm=17.461 t=546s
+step 77 train nll=4.0527 gnorm=20.661 t=549s
+step 78 train nll=2.2363 gnorm=11.099 t=553s
+step 79 train nll=2.3037 gnorm=12.159 t=556s
+step 80 train nll=2.0959 gnorm=11.121 t=560s
+step 81 train nll=2.2461 gnorm=16.987 t=564s
+step 82 train nll=2.5430 gnorm=11.912 t=568s
+step 83 train nll=2.4434 gnorm=12.800 t=572s
+step 84 train nll=3.4902 gnorm=16.032 t=575s
+step 85 train nll=1.9336 gnorm=14.673 t=578s
+step 86 train nll=2.4824 gnorm=7.577 t=581s
+step 87 train nll=1.4111 gnorm=9.584 t=585s
+step 88 train nll=2.1016 gnorm=7.486 t=589s
+step 89 train nll=2.6504 gnorm=13.293 t=594s
+step 90 train nll=1.6240 gnorm=7.726 t=597s
+step 91 train nll=3.1875 gnorm=18.059 t=602s
+step 92 train nll=2.6094 gnorm=13.877 t=606s
+step 93 train nll=4.5547 gnorm=27.063 t=647s
+step 94 train nll=2.1270 gnorm=11.646 t=650s
+step 95 train nll=1.5703 gnorm=11.886 t=653s
+step 96 train nll=3.4102 gnorm=17.819 t=657s
+step 97 train nll=3.8789 gnorm=63.222 t=661s
+step 98 train nll=1.6074 gnorm=14.299 t=664s
+step 99 train nll=2.2578 gnorm=9.754 t=668s
+step 100 val nll=2.7927
+step 100 train nll=2.5156 gnorm=13.961 t=672s
+step 101 train nll=2.3203 gnorm=8.796 t=756s
+step 102 train nll=2.9375 gnorm=11.352 t=760s
+step 103 train nll=3.3574 gnorm=45.321 t=763s
+step 104 train nll=2.0391 gnorm=16.905 t=767s
+step 105 train nll=3.3691 gnorm=14.422 t=771s
+step 106 train nll=2.7422 gnorm=13.797 t=774s
+step 107 train nll=3.0078 gnorm=15.017 t=779s
+step 108 train nll=2.0156 gnorm=16.389 t=782s
+step 109 train nll=2.9707 gnorm=14.748 t=785s
+step 110 train nll=2.8457 gnorm=15.960 t=789s
+step 111 train nll=1.9922 gnorm=14.931 t=793s
+step 112 train nll=3.5547 gnorm=21.278 t=796s
+step 113 train nll=2.4307 gnorm=15.563 t=800s
+step 114 train nll=2.0010 gnorm=8.219 t=804s
+step 115 train nll=1.8633 gnorm=8.855 t=808s
+step 116 train nll=2.8086 gnorm=14.869 t=811s
+step 117 train nll=2.0508 gnorm=8.192 t=815s
+step 118 train nll=2.5703 gnorm=11.210 t=819s
+step 119 train nll=2.6289 gnorm=12.953 t=823s
+step 120 train nll=2.9316 gnorm=11.893 t=827s
+step 121 train nll=2.2832 gnorm=14.685 t=829s
+step 122 train nll=2.3633 gnorm=8.977 t=832s
+step 123 train nll=1.3584 gnorm=7.431 t=835s
+step 124 train nll=2.5898 gnorm=12.101 t=839s
+step 125 train nll=1.4277 gnorm=10.882 t=842s
+step 126 train nll=1.7383 gnorm=7.394 t=845s
+step 127 train nll=1.9854 gnorm=18.544 t=849s
+step 128 train nll=2.8535 gnorm=9.671 t=852s
+step 129 train nll=2.0244 gnorm=6.891 t=855s
+step 130 train nll=1.8018 gnorm=6.266 t=859s
+step 131 train nll=1.4873 gnorm=8.680 t=885s
+step 132 train nll=2.9453 gnorm=7.031 t=889s
+step 133 train nll=2.7578 gnorm=14.014 t=893s
+step 134 train nll=3.0742 gnorm=11.911 t=898s
+step 135 train nll=1.1465 gnorm=6.093 t=901s
+step 136 train nll=4.3008 gnorm=26.223 t=904s
+step 137 train nll=2.7808 gnorm=40.180 t=909s
+step 138 train nll=1.8027 gnorm=7.286 t=914s
+step 139 train nll=1.6719 gnorm=5.550 t=918s
+step 140 train nll=1.6299 gnorm=7.714 t=922s
+step 141 train nll=1.5059 gnorm=8.244 t=927s
+step 142 train nll=1.9473 gnorm=8.552 t=933s
+step 143 train nll=1.0967 gnorm=5.522 t=936s
+step 144 train nll=1.8809 gnorm=9.750 t=940s
+step 145 train nll=1.4185 gnorm=10.627 t=943s
+step 146 train nll=1.5479 gnorm=9.575 t=945s
+step 147 train nll=1.8066 gnorm=8.810 t=949s
+step 148 train nll=2.0654 gnorm=10.391 t=952s
+step 149 train nll=1.6787 gnorm=11.043 t=954s
+step 150 train nll=1.8330 gnorm=10.813 t=957s
+step 151 train nll=2.8809 gnorm=29.788 t=961s
+step 152 train nll=2.0713 gnorm=15.334 t=964s
+step 153 train nll=2.1182 gnorm=12.659 t=968s
+step 154 train nll=2.0781 gnorm=12.103 t=972s
+step 155 train nll=2.0508 gnorm=20.817 t=975s
+step 156 train nll=2.2163 gnorm=11.727 t=980s
+step 157 train nll=1.6846 gnorm=9.309 t=984s
+step 158 train nll=1.7246 gnorm=9.956 t=987s
+step 159 train nll=2.0527 gnorm=8.076 t=991s
+step 160 train nll=1.0869 gnorm=7.553 t=994s
+step 161 train nll=1.6846 gnorm=8.853 t=997s
+step 162 train nll=1.4656 gnorm=4.903 t=1002s
+step 163 train nll=1.2090 gnorm=8.970 t=1007s
+step 164 train nll=2.4961 gnorm=9.333 t=1011s
+step 165 train nll=3.5957 gnorm=26.589 t=1015s
+step 166 train nll=1.7480 gnorm=15.925 t=1019s
+step 167 train nll=1.7070 gnorm=9.341 t=1023s
+step 168 train nll=1.7871 gnorm=8.996 t=1026s
+step 169 train nll=1.6943 gnorm=7.940 t=1031s
+step 170 train nll=1.6914 gnorm=17.342 t=1035s
+step 171 train nll=1.0454 gnorm=6.750 t=1039s
+step 172 train nll=2.5229 gnorm=12.393 t=1042s
+step 173 train nll=2.4883 gnorm=14.486 t=1046s
+step 174 train nll=2.1074 gnorm=15.973 t=1050s
+step 175 train nll=1.2441 gnorm=10.774 t=1054s
+step 176 train nll=1.9180 gnorm=8.749 t=1059s
+step 177 train nll=1.9590 gnorm=16.907 t=1063s
+step 178 train nll=1.3682 gnorm=10.514 t=1066s
+step 179 train nll=1.8730 gnorm=11.904 t=1071s
+step 180 train nll=1.5869 gnorm=8.666 t=1075s
+step 181 train nll=1.8379 gnorm=10.567 t=1078s
+step 182 train nll=1.2476 gnorm=6.441 t=1082s
+step 183 train nll=0.8232 gnorm=7.727 t=1085s
+step 184 train nll=0.9922 gnorm=6.162 t=1090s
+step 185 train nll=1.3164 gnorm=6.106 t=1093s
+step 186 train nll=1.8066 gnorm=8.836 t=1098s
+step 187 train nll=0.9629 gnorm=8.702 t=1102s
+step 188 train nll=2.1743 gnorm=12.762 t=1107s
+step 189 train nll=1.6348 gnorm=12.289 t=1110s
+step 190 train nll=2.0898 gnorm=11.845 t=1114s
+step 191 train nll=2.0762 gnorm=15.659 t=1118s
+step 192 train nll=1.2439 gnorm=6.639 t=1122s
+step 193 train nll=1.1885 gnorm=8.837 t=1126s
+step 194 train nll=1.6641 gnorm=10.270 t=1130s
+step 195 train nll=1.0994 gnorm=7.421 t=1133s
+step 196 train nll=1.3604 gnorm=9.009 t=1136s
+step 197 train nll=1.5254 gnorm=11.198 t=1140s
+step 198 train nll=1.1343 gnorm=7.701 t=1144s
+step 199 train nll=1.2402 gnorm=8.488 t=1147s
+step 200 val nll=2.9614
+step 200 train nll=2.0293 gnorm=15.152 t=1150s
+step 201 train nll=1.2695 gnorm=11.370 t=1236s
+step 202 train nll=1.0568 gnorm=6.755 t=1239s
+step 203 train nll=1.6816 gnorm=15.882 t=1243s
+step 204 train nll=2.6040 gnorm=17.739 t=1246s
+step 205 train nll=1.1670 gnorm=10.467 t=1250s
+step 206 train nll=1.5571 gnorm=11.132 t=1254s
+step 207 train nll=1.0654 gnorm=7.364 t=1257s
+step 208 train nll=2.0078 gnorm=10.271 t=1260s
+step 209 train nll=2.0289 gnorm=12.118 t=1263s
+step 210 train nll=1.4707 gnorm=8.453 t=1267s
+step 211 train nll=1.6475 gnorm=10.426 t=1270s
+step 212 train nll=1.9036 gnorm=18.603 t=1273s
+step 213 train nll=1.9116 gnorm=11.153 t=1276s
+step 214 train nll=1.0078 gnorm=18.062 t=1280s
+step 215 train nll=1.7524 gnorm=12.198 t=1284s
+step 216 train nll=1.2568 gnorm=11.482 t=1289s
+step 217 train nll=0.7703 gnorm=10.281 t=1292s
+step 218 train nll=2.0557 gnorm=8.668 t=1295s
+step 219 train nll=1.8555 gnorm=12.524 t=1298s
+step 220 train nll=0.8125 gnorm=7.751 t=1301s
+step 221 train nll=1.0586 gnorm=12.522 t=1305s
+step 222 train nll=1.3887 gnorm=7.683 t=1310s
+step 223 train nll=1.9639 gnorm=11.130 t=1313s
+step 224 train nll=1.9258 gnorm=15.339 t=1316s
+step 225 train nll=1.0957 gnorm=6.914 t=1320s
+step 226 train nll=2.3457 gnorm=10.643 t=1325s
+step 227 train nll=1.3149 gnorm=9.958 t=1328s
+step 228 train nll=1.7368 gnorm=12.839 t=1331s
+step 229 train nll=1.1533 gnorm=8.302 t=1334s
+step 230 train nll=1.0181 gnorm=6.720 t=1337s
+step 231 train nll=1.1621 gnorm=9.314 t=1340s
+step 232 train nll=2.0783 gnorm=14.810 t=1343s
+step 233 train nll=1.3462 gnorm=13.353 t=1347s
+step 234 train nll=2.2197 gnorm=11.696 t=1350s
+step 235 train nll=2.3203 gnorm=18.431 t=1353s
+step 236 train nll=1.9160 gnorm=10.830 t=1356s
+step 237 train nll=1.9609 gnorm=19.768 t=1359s
+step 238 train nll=1.9980 gnorm=13.736 t=1363s
+step 239 train nll=1.3240 gnorm=5.923 t=1367s
+step 240 train nll=1.8770 gnorm=12.309 t=1370s
+step 241 train nll=0.7676 gnorm=6.697 t=1373s
+step 242 train nll=1.2930 gnorm=12.814 t=1376s
+step 243 train nll=1.7261 gnorm=19.323 t=1379s
+step 244 train nll=1.8281 gnorm=8.261 t=1383s
+step 245 train nll=1.4866 gnorm=19.904 t=1387s
+step 246 train nll=1.5491 gnorm=11.398 t=1390s
+step 247 train nll=1.5078 gnorm=28.400 t=1394s
+step 248 train nll=1.6543 gnorm=15.674 t=1398s
+step 249 train nll=1.8799 gnorm=17.330 t=1401s
+step 250 train nll=1.0220 gnorm=8.599 t=1405s
+step 251 train nll=0.8516 gnorm=5.767 t=1408s
+step 252 train nll=0.9868 gnorm=13.148 t=1411s
+step 253 train nll=3.0586 gnorm=34.928 t=1415s
+step 254 train nll=0.8535 gnorm=6.410 t=1418s
+step 255 train nll=1.0479 gnorm=14.860 t=1420s
+step 256 train nll=2.4736 gnorm=11.761 t=1424s
+step 257 train nll=1.5225 gnorm=11.352 t=1427s
+step 258 train nll=1.6064 gnorm=10.639 t=1431s
+step 259 train nll=2.6797 gnorm=11.829 t=1434s
+step 260 train nll=1.3638 gnorm=16.591 t=1438s
+step 261 train nll=0.9385 gnorm=6.265 t=1442s
+step 262 train nll=1.9082 gnorm=15.748 t=1446s
+step 263 train nll=1.6143 gnorm=8.830 t=1449s
+step 264 train nll=2.2148 gnorm=19.541 t=1452s
+step 265 train nll=0.9586 gnorm=25.703 t=1457s
+step 266 train nll=0.9336 gnorm=8.198 t=1460s
+step 267 train nll=0.8613 gnorm=10.421 t=1464s
+step 268 train nll=1.3086 gnorm=8.579 t=1467s
+step 269 train nll=1.4062 gnorm=15.511 t=1470s
+step 270 train nll=0.7806 gnorm=15.531 t=1473s
+step 271 train nll=1.1553 gnorm=14.995 t=1477s
+step 272 train nll=2.4639 gnorm=16.175 t=1482s
+step 273 train nll=0.9131 gnorm=4.647 t=1486s
+step 274 train nll=1.8281 gnorm=9.007 t=1489s
+step 275 train nll=2.4668 gnorm=16.092 t=1493s
+step 276 train nll=1.6982 gnorm=14.619 t=1496s
+step 277 train nll=1.3721 gnorm=6.620 t=1501s
+step 278 train nll=1.1709 gnorm=5.877 t=1507s
+step 279 train nll=1.4067 gnorm=9.224 t=1510s
+step 280 train nll=0.6348 gnorm=5.482 t=1513s
+step 281 train nll=0.6011 gnorm=5.012 t=1516s
+step 282 train nll=0.6746 gnorm=4.929 t=1520s
+step 283 train nll=1.2461 gnorm=6.353 t=1523s
+step 284 train nll=0.9648 gnorm=8.068 t=1527s
+step 285 train nll=0.4141 gnorm=4.598 t=1531s
+step 286 train nll=1.3374 gnorm=14.712 t=1535s
+step 287 train nll=0.9766 gnorm=9.491 t=1537s
+step 288 train nll=0.7441 gnorm=5.029 t=1541s
+step 289 train nll=0.4467 gnorm=3.684 t=1545s
+step 290 train nll=0.9223 gnorm=6.338 t=1549s
+step 291 train nll=1.3164 gnorm=10.710 t=1553s
+step 292 train nll=1.3062 gnorm=7.884 t=1557s
+step 293 train nll=0.5801 gnorm=5.611 t=1560s
+step 294 train nll=0.5569 gnorm=5.382 t=1564s
+step 295 train nll=0.5356 gnorm=6.023 t=1568s
+step 296 train nll=0.8481 gnorm=10.669 t=1571s
+step 297 train nll=1.6016 gnorm=12.024 t=1575s
+step 298 train nll=0.7070 gnorm=7.034 t=1579s
+step 299 train nll=0.8945 gnorm=7.433 t=1582s
+step 300 val nll=2.9327
+step 300 train nll=0.6302 gnorm=4.680 t=1586s
+summary {"arm": "K1_full", "seed": 10, "init_val_nll": 6.19578125, "final_val_nll": 2.93283203125, "final_n_nonfinite": 0, "trainable_params": 127981568, "steps": 300, "accum": 4, "lr": 0.0001, "lam": 0.9, "n_val": 100, "post_train_bank_share": [1.0], "max_bank_share": 1.0, "elapsed_s": 1746.9537587165833}

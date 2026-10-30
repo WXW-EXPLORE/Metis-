@@ -1,0 +1,42 @@
+Loading checkpoint: /hy-tmp/metis-models/Metis-4B
+Device: cuda; dtype: torch.bfloat16
+Current Triton version 3.1.0 is below the recommended 3.2.0 version. Errors may occur and these issues will not be fixed. Please consider upgrading Triton.
+Loading weights:   0%|          | 0/507 [00:00<?, ?it/s]Loading weights:  85%|████████▍ | 430/507 [00:00<00:00, 4242.58it/s]Loading weights: 100%|██████████| 507/507 [00:00<00:00, 4394.90it/s]
+Loading tokenizer: /hy-tmp/metis-models/Metis-4B
+Parameters: total=4,967,375,888; trainable=4,967,375,888
+Token indices sequence length is longer than the specified maximum sequence length for this model (1222013 > 262144). Running this sequence through the model will result in indexing errors
+captured: fit books 40, tune books 10, chunks/book≈20
+seed 10 arm pg layer 0: G_val(mean over books)=0.0354 final train loss=0.9640 ||M||=1.000
+seed 10 arm pg layer 1: G_val(mean over books)=0.0329 final train loss=0.9660 ||M||=1.000
+seed 10 arm pg layer 2: G_val(mean over books)=0.0394 final train loss=0.9600 ||M||=1.000
+seed 10 arm pg layer 3: G_val(mean over books)=0.0342 final train loss=0.9643 ||M||=1.000
+seed 10 arm pg layer 4: G_val(mean over books)=0.0233 final train loss=0.9744 ||M||=1.000
+seed 10 arm pg layer 5: G_val(mean over books)=0.0231 final train loss=0.9742 ||M||=1.000
+seed 10 arm pg layer 6: G_val(mean over books)=0.0257 final train loss=0.9715 ||M||=1.000
+seed 10 arm pg layer 7: G_val(mean over books)=0.0258 final train loss=0.9716 ||M||=1.000
+seed 10 arm shuf layer 0: G_val(mean over books)=0.0355 final train loss=0.9641 ||M||=1.000
+seed 10 arm shuf layer 1: G_val(mean over books)=0.0323 final train loss=0.9664 ||M||=1.000
+seed 10 arm shuf layer 2: G_val(mean over books)=0.0385 final train loss=0.9609 ||M||=1.000
+seed 10 arm shuf layer 3: G_val(mean over books)=0.0333 final train loss=0.9656 ||M||=1.000
+seed 10 arm shuf layer 4: G_val(mean over books)=0.0216 final train loss=0.9761 ||M||=1.000
+seed 10 arm shuf layer 5: G_val(mean over books)=0.0213 final train loss=0.9761 ||M||=1.000
+seed 10 arm shuf layer 6: G_val(mean over books)=0.0239 final train loss=0.9738 ||M||=1.000
+seed 10 arm shuf layer 7: G_val(mean over books)=0.0237 final train loss=0.9742 ||M||=1.000
+{
+ "G_pg": {
+  "mean": 0.029999028891324997,
+  "lo": 0.029046226292848587,
+  "hi": 0.030810583382844925
+ },
+ "G_shuf": {
+  "mean": 0.028753194957971573,
+  "lo": 0.02788153849542141,
+  "hi": 0.029495807364583015
+ },
+ "G_pg_minus_shuf": {
+  "mean": 0.001245833933353424,
+  "lo": 0.0009544098866172135,
+  "hi": 0.0015423333970829844
+ },
+ "gate_pass_seed": true
+}
